@@ -1,0 +1,329 @@
+/* ============================================
+   MAP PAGE - Mobile First
+   ============================================ */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  background: #0C1220;
+  overflow: hidden;
+}
+
+.page.fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+}
+
+/* ============================================
+   MOBILE HEADER
+   ============================================ */
+
+.mobileHeader {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  padding-top: calc(16px + env(safe-area-inset-top, 0px));
+  background: linear-gradient(180deg, rgba(12, 18, 32, 0.98) 0%, rgba(12, 18, 32, 0.9) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  gap: 14px;
+}
+
+.headerTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.headerTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.headerTitle h1 {
+  font-family: 'Inter', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: white;
+  margin: 0;
+}
+
+.liveIcon {
+  color: #00D9A5;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.headerActions {
+  display: flex;
+  gap: 8px;
+}
+
+.toggleBtn {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.toggleBtn:active {
+  transform: scale(0.92);
+}
+
+.toggleBtn.active {
+  background: linear-gradient(135deg, rgba(233, 69, 96, 0.2) 0%, rgba(233, 69, 96, 0.1) 100%);
+  border-color: rgba(233, 69, 96, 0.3);
+  color: #E94560;
+}
+
+.fullscreenBtn {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fullscreenBtn:active {
+  transform: scale(0.92);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Stats Row */
+.statsRow {
+  display: flex;
+  gap: 8px;
+}
+
+.statItem {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 12px;
+}
+
+.statValue {
+  font-size: 15px;
+  font-weight: 700;
+  color: white;
+}
+
+.statLabel {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.5);
+  display: none;
+}
+
+/* ============================================
+   MAP WRAPPER
+   ============================================ */
+
+.mapWrapper {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ============================================
+   DESKTOP CONTROLS (Hidden on mobile)
+   ============================================ */
+
+.desktopControls {
+  display: none;
+}
+
+/* ============================================
+   TABLET & DESKTOP BREAKPOINTS
+   ============================================ */
+
+@media (min-width: 768px) {
+  .page {
+    height: calc(100vh - 72px);
+    padding: 20px;
+    gap: 16px;
+  }
+
+  .page.fullscreen {
+    padding: 16px;
+    height: 100vh;
+  }
+
+  .mobileHeader {
+    display: none;
+  }
+
+  .desktopControls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 24px;
+    background: linear-gradient(145deg, rgba(26, 26, 46, 0.9) 0%, rgba(15, 52, 96, 0.6) 100%);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .controlsLeft {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .controlsLeft h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: white;
+    margin: 0;
+  }
+
+  .liveIndicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    color: #00D9A5;
+  }
+
+  .liveDot {
+    width: 8px;
+    height: 8px;
+    background: #00D9A5;
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  .toggles {
+    display: flex;
+    gap: 10px;
+  }
+
+  .desktopToggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .desktopToggle:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+  }
+
+  .desktopToggle.active {
+    background: linear-gradient(135deg, rgba(233, 69, 96, 0.2) 0%, rgba(233, 69, 96, 0.1) 100%);
+    border-color: rgba(233, 69, 96, 0.3);
+    color: #E94560;
+  }
+
+  .quickStats {
+    display: flex;
+    gap: 24px;
+  }
+
+  .quickStat {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .quickStatValue {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: white;
+  }
+
+  .quickStatLabel {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .mapWrapper {
+    border-radius: 24px;
+    overflow: hidden;
+  }
+}
+
+@media (min-width: 1024px) {
+  .statLabel {
+    display: block;
+  }
+
+  .quickStats {
+    gap: 32px;
+  }
+}
+
+/* ============================================
+   FULLSCREEN ADJUSTMENTS
+   ============================================ */
+
+.page.fullscreen .mobileHeader {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: linear-gradient(180deg, rgba(12, 18, 32, 0.95) 0%, transparent 100%);
+  border: none;
+}
+
+.page.fullscreen .statsRow {
+  display: none;
+}
+
+.page.fullscreen .mapWrapper {
+  position: absolute;
+  inset: 0;
+}
+
+@media (min-width: 768px) {
+  .page.fullscreen .desktopControls {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    right: 16px;
+    z-index: 50;
+    background: rgba(26, 26, 46, 0.95);
+  }
+}
